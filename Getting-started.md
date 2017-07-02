@@ -11,3 +11,15 @@
     }
     System.out.println(factorial);
 
+## Handling rational numbers with zero-precision
+
+    RatioArithmetic arithmetic = // get instance
+    BinaryOperation<Ratio> addition = arithmetic.addition();
+    BinaryOperation<Ratio> division = arithmetic.division();
+
+    Ratio r1 = division.apply(arithmetic.ofInt(1), arithmetic.ofInt(3));
+    Ratio r2 = division.apply(arithmetic.ofInt(2), arithmetic.ofInt(3));
+    Ratio r3 = addition.apply(r1, r2);
+
+    Assert.assertEquals(arithmetic.ofInt(1), r3);
+    System.out.println(r3); // will output 1. No things like 0.9999999

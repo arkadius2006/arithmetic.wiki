@@ -23,3 +23,20 @@
 
     Assert.assertEquals(arithmetic.ofInt(1), r3);
     System.out.println(r3); // will output 1. No things like 0.9999999
+
+## Finding best ratio approximations
+
+    Ratio arithmetic = // get instance
+    Ratio pi = arithmetics.ofDecimalString("3.14159265358979323846264338327950288419716939937510");
+
+    Ratio r1 = arithmetic.approximate(pi, 100);
+    System.out.println(r1); // will print 22/7. This is the best ratio approximation for pi among all fractions with denominator <= 100
+
+    Ratio r2 = arithmetic.approximate(pi, 150);
+    System.out.println(r2); // will print 333/106
+
+    Ratio r3 = arithmetic.approximate(pi, 1000);
+    System.out.println(r3); // will print 355/133
+
+    Ratio r4 = arithmetic.approximate(pi, 20000);
+    System.out.println(); // will print 52163/16604

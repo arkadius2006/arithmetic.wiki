@@ -40,3 +40,5 @@
 
     Ratio r4 = arithmetic.approximate(pi, 20000);
     System.out.println(); // will print 52163/16604
+
+By the way, to store the last ratio we need only 4 bytes + object overhead, compared to 100 bytes of initial PI string.

@@ -42,4 +42,31 @@ Please have a look at some examples of using the library.
     Ratio r4 = arithmetic.approximate(pi, 20000);
     System.out.println(); // will print 52163/16604
 
-By the way, to store the last ratio we need only 4 bytes + object overhead, compared to 100 bytes of initial PI string.
+## Rounding
+
+    RatioArithmetic arithmetic = // get instance
+    BinaryOperator<Ratio> power = arithmetic.power();
+    Ratio tickSize = power.apply(10, -2); // 0.01
+
+    Ratio price1 = Ratio.ofDecimalString("58.4623");
+    Ratio price2 = Ratio.ofDecimalString("58.5116");
+
+    BinaryOperator<Ratio> floor = arithmetic.floor();
+    Ratio r1 = floor.apply(price1, tickSize); // 58.46
+    Ratio r2 = floor.apply(price2, tickSize); // 58.51
+
+    BinaryOperator<Ratio> subtraction = arithmetic.subtraction();
+    Ratio movement = subtraction.apply(r2, r1); // 0.05
+
+    BinaryOperator<Ratio> quotient = arithmetic.quotient();
+    Ratio ticks = floor.quotient(movement, tickSize); // 5
+
+In this example we use approach round down to nearest tick, then compute number of tick between. Sometimes we want  to compute number of ticks between right away:
+
+    BinaryOperator<Ratio> subtraction = arithmetic.subtraction();
+    BinaryOperator<Ratio> floor = arithmetic.floor();
+    BinaryOperator<Ratio> ceil = arithmetic.ceil();
+
+    Ratio difference = subtraction.apply(price2, price1); // 0.0493
+    Ratio floorTicks = floor.apply(difference, tickSize); // 4
+    Ratio ceilTicks = ceil.apply(difference, tickSize); // 5

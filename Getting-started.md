@@ -69,3 +69,12 @@ In this example we use approach round down to nearest tick, then compute number 
     Ratio difference = subtraction.apply(price2, price1); // 0.0493
     Ratio floorTicks = floor.apply(difference, tickSize); // 4
     Ratio ceilTicks = ceil.apply(difference, tickSize); // 5
+
+## Advanced: computing real values
+    Real pi = // get formula
+    Series<Ratio> series = pi.newSeries();
+    for (int i = 0; i < 1000: i++) {
+        Iteration<Ratio> iteration = series.nextIteration();
+        Ratio value = iteration.getValue();
+        System.out.println("Pi approximation: " + value);
+    }
